@@ -33,6 +33,15 @@
 	ecc-size = <0>;
 };
 
+/*
+ * Keep DDR, and with it the ramoops rings above, across a normal reboot:
+ * without this msm-poweroff asks the PMIC for a hard reset, because pm8150
+ * stores the hard-reset reason.
+ */
+&{/soc/restart@c264000} {
+	qcom,force-warm-reboot;
+};
+
 / {
 	model = "SDX50M CRUX";
 	compatible = "qcom,sm8150-mtp", "qcom,sm8150", "qcom,mtp";
