@@ -1,10 +1,11 @@
 # PixelExperience kernel for Xiaomi Mi 9 Pro 5G (Crux)
 
-This is the self-maintained Crux port of the official PixelExperience Cepheus Linux **4.14.305** kernel. `thirteen` is the only maintained branch and the kernel source used by the Crux PE13 and TWRP builds. The previous Marisa/OpenELA kernel is retired.
+This is the self-maintained Crux port of the official PixelExperience Cepheus kernel, brought to Linux **4.14.357**. `thirteen` is the only maintained branch and the kernel source used by the Crux PE13 and TWRP builds.
 
 ## Provenance and scope
 
 - Upstream: [PixelExperience-Devices/kernel_xiaomi_cepheus](https://github.com/PixelExperience-Devices/kernel_xiaomi_cepheus), `thirteen`, migration base `f4048f154b512cf9a8b38579956834514af9626e`.
+- Stable updates: the Android Common Kernel `android-4.14-stable` branch to its final 4.14.336 merge, then OpenELA [kernel-lts](https://github.com/openela/kernel-lts) `linux-4.14.y` at `v4.14.357-openela`. The Makefile keeps that release's `-openela` EXTRAVERSION.
 - Crux adaptation covers the board DT/configuration and hardware integration. The former hardware-verified source state was `e45a24f31ee0d48edba0cc164063c3a631589e31` plus the USB1 extcon, panic-default and UFS diagnostic cleanup changes now committed here.
 - `crux_defconfig` and `arch/arm64/boot/dts/qcom/crux-sm8150.dtsi` define the Crux build. PE/TWRP use their Android build trees to build/package this source; init, ADB and filesystem routing belong to those device/product repositories.
 - Linux upstream history, authorship and [GPL-2.0 license](COPYING) remain intact. Self-maintained repository ownership does not replace upstream attribution.
